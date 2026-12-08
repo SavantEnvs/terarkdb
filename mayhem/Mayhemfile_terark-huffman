@@ -1,0 +1,9 @@
+project: savantenvs/terarkdb
+target: terark-huffman
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/terark-huffman/testsuite
+cmds:
+  - cmd: /mayhem/terark-huffman
+    libfuzzer: true
+    timeout: 5

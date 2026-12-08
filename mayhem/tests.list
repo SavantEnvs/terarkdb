@@ -1,0 +1,17 @@
+# Upstream gtest targets mayhem/build.sh builds (test-cmake) and mayhem/test.sh runs: <make target>
+# The test binary is named after the target minus the `terarkdb_` prefix (CMakeLists.txt OUTPUT_NAME).
+terarkdb_table_test
+terarkdb_block_test
+terarkdb_block_based_filter_block_test
+terarkdb_full_filter_block_test
+terarkdb_sst_file_reader_test
+terarkdb_write_batch_test
+terarkdb_version_edit_test
+terarkdb_version_builder_test
+terarkdb_log_test
+terarkdb_dbformat_test
+terarkdb_options_test
+terarkdb_db_basic_test
+terarkdb_coding_test
+terarkdb_crc32c_test
+valvec_test

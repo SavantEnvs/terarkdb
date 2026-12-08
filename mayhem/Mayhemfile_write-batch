@@ -1,0 +1,9 @@
+project: savantenvs/terarkdb
+target: write-batch
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/write-batch/testsuite
+cmds:
+  - cmd: /mayhem/write-batch
+    libfuzzer: true
+    timeout: 10

@@ -1,0 +1,26 @@
+# Injected into upstream's CMake by mayhem/build.sh (-DCMAKE_PROJECT_INCLUDE_BEFORE=<this file>).
+# terark-zip's 3rdparty/boost-include/CMakeLists.txt builds boost with ExternalProject_Add, running
+# bootstrap.sh + b2 inside the source tree, and only when no target of that name exists yet
+# ("if(TARGET boost-fiber) ... re-use it"). The Dockerfile builds the same boost libraries once from
+# that same vendored source (third-party/terark-zip/3rdparty/boost-include) into $TERARK_BOOST_PREFIX;
+# these imported targets hand them to upstream's CMake so it re-uses them. boost.thread from that
+# boost does not compile against current glibc and nothing links its symbols; boost.system is
+# header-only in it; boost.test is unused. Those three are empty interface targets.
+if(NOT DEFINED TERARK_BOOST_PREFIX)
+  set(TERARK_BOOST_PREFIX "$ENV{TERARK_BOOST_PREFIX}")
+endif()
+if(NOT TARGET boost-fiber)
+  add_library(boost-fiber-fiber STATIC IMPORTED GLOBAL)
+  set_target_properties(boost-fiber-fiber PROPERTIES IMPORTED_LOCATION ${TERARK_BOOST_PREFIX}/lib/libboost_fiber.a)
+  add_library(boost-fiber-context STATIC IMPORTED GLOBAL)
+  set_target_properties(boost-fiber-context PROPERTIES IMPORTED_LOCATION ${TERARK_BOOST_PREFIX}/lib/libboost_context.a)
+  add_library(boost-fiber-filesystem STATIC IMPORTED GLOBAL)
+  set_target_properties(boost-fiber-filesystem PROPERTIES IMPORTED_LOCATION ${TERARK_BOOST_PREFIX}/lib/libboost_filesystem.a)
+  add_library(boost-fiber INTERFACE IMPORTED GLOBAL)
+  set_property(TARGET boost-fiber PROPERTY INTERFACE_LINK_LIBRARIES boost-fiber-fiber boost-fiber-context boost-fiber-filesystem)
+endif()
+foreach(t boost-system boost-thread boost-test)
+  if(NOT TARGET ${t})
+    add_library(${t} INTERFACE IMPORTED GLOBAL)
+  endif()
+endforeach()

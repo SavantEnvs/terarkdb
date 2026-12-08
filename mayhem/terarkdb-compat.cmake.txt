@@ -1,0 +1,15 @@
+# Injected by mayhem/build.sh after project(terarkdb) (-DCMAKE_PROJECT_terarkdb_INCLUDE=<this file>).
+# Compatibility with the base image's clang 19 / current libstdc++, without editing upstream files:
+# - many RocksDB headers use uint64_t & co. without <cstdint>, which libstdc++ no longer includes
+#   transitively: -include cstdint for every C++ source;
+# - util/channel.h's const size() locks a non-mutable mutex in a class template member that is never
+#   instantiated; clang 19 rejects it at definition time. Parse template bodies at instantiation
+#   only, for the one source that includes it.
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -include cstdint")
+set_source_files_properties(utilities/backupable/backupable_db.cc PROPERTIES COMPILE_OPTIONS -fdelayed-template-parsing)
+# Fuzz build only ($TERARKDB_CRC32C_RELAX set by build.sh when UBSan is on): util/crc32c.cc's SSE4.2
+# path loads uint32_t/uint64_t from unaligned block data on purpose (align_to_8, crc32c.cc:623); UBSan's
+# alignment check fires on every checksum of a block at an odd offset (every SST/WAL/MANIFEST read).
+if(NOT "$ENV{TERARKDB_CRC32C_RELAX}" STREQUAL "")
+  set_source_files_properties(util/crc32c.cc PROPERTIES COMPILE_OPTIONS "$ENV{TERARKDB_CRC32C_RELAX}")
+endif()

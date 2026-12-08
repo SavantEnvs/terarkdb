@@ -1,0 +1,9 @@
+project: savantenvs/terarkdb
+target: db-open
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/db-open/testsuite
+cmds:
+  - cmd: /mayhem/db-open
+    libfuzzer: true
+    timeout: 10

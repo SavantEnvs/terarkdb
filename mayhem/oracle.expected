@@ -1,0 +1,14 @@
+o0 8 3e801244 1 [000000000000000000000000000000000000000000000000000000000000000]
+o0 25 d8720caa 1 [the quick brown fox jumps over the lazy dog]
+o1x1 7 7f1260fa 1 [abracadabra abracadabra abracadabra]
+o1x2 7 8b70803d 1 [abracadabra abracadabra abracadabra]
+o1x4 7 127ab328 1 [abracadabra abracadabra abracadabra]
+o1x8 7 31e07000 1 [abracadabra abracadabra abracadabra]
+o1x1 15 a6739e50 1 [TerarkDB is a RocksDB replacement with optimized tail latency]
+o1x2 15 91aae5cf 1 [TerarkDB is a RocksDB replacement with optimized tail latency]
+o1x4 16 0f780544 1 [TerarkDB is a RocksDB replacement with optimized tail latency]
+o1x8 17 4a2c4024 1 [TerarkDB is a RocksDB replacement with optimized tail latency]
+resp 33 0 <SET> <key> <value>
+resp 14 0 <GET> <some> <key>
+resp 13 2 <GET>
+resp 0 -2

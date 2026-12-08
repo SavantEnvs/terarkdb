@@ -1,0 +1,9 @@
+project: savantenvs/terarkdb
+target: sst-reader
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/sst-reader/testsuite
+cmds:
+  - cmd: /mayhem/sst-reader
+    libfuzzer: true
+    timeout: 10

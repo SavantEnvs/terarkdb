@@ -1,0 +1,9 @@
+project: savantenvs/terarkdb
+target: terark-blob-store
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/terark-blob-store/testsuite
+cmds:
+  - cmd: /mayhem/terark-blob-store
+    libfuzzer: true
+    timeout: 5

@@ -1,0 +1,9 @@
+project: savantenvs/terarkdb
+target: resp-machine
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/resp-machine/testsuite
+cmds:
+  - cmd: /mayhem/resp-machine
+    libfuzzer: true
+    timeout: 5
